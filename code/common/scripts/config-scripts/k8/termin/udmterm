@@ -1,0 +1,3 @@
+  udmpod=`kubectl get pods|grep udm|gawk '{print $1}'`
+  echo $udmpod
+  kubectl exec -it $udmpod bash

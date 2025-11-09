@@ -1,0 +1,3 @@
+  smfpod=`kubectl get pods|grep smf|gawk '{print $1}'`
+  echo $smfpod
+  kubectl exec -it $smfpod bash

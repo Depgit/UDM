@@ -1,0 +1,3 @@
+  amfpod=`kubectl get pods|grep amf|gawk '{print $1}' | head -n 1`
+  echo $amfpod
+  kubectl exec -it $amfpod bash

@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    udm.service: udm
+  name: udmsvclocal
+spec:
+  ports:
+  - name: udm-port
+    port: {{ .Values.global.service.port1 }}
+    targetPort: {{ .Values.global.service.targetport1 }}
+    protocol: TCP
+  - name: udm-port-sbi
+    port: {{ .Values.global.service.port2 }}
+    targetPort: {{ .Values.global.service.targetport2 }}
+    protocol: TCP
+  - name: udm-port-mon
+    port: {{ .Values.global.service.port3 }}
+    targetPort: {{ .Values.global.service.targetport3 }}
+    protocol: TCP
+  selector:
+    udm.service: udm
+  # type: LoadBalancer
+  # externalIPs:
+  # - <master-ip>
+status:
+  loadBalancer: {}

@@ -1,0 +1,16 @@
+# truncate rails logs every day at midnight, keep 14 previous logs, compress previous logs
+#
+# logfilename                         [owner:group] mode count size  when  flags [/pid_file]        [sig_num]
+@localstatedir@/log/5gsa/nrf.log               644  14    *     $D0   GZ    @localstatedir@/run/5gsa-nrfd/pid`
+@localstatedir@/log/5gsa/scp.log               644  14    *     $D0   GZ    @localstatedir@/run/5gsa-scpd/pid`
+@localstatedir@/log/5gsa/pcrf.log               644  14    *     $D0   GZ    @localstatedir@/run/5gsa-pcrfd/pid`
+@localstatedir@/log/5gsa/hss.log               644  14    *     $D0   GZ    @localstatedir@/run/5gsa-hssd/pid`
+@localstatedir@/log/5gsa/ausf.log               644  14    *     $D0   GZ    @localstatedir@/run/5gsa-ausfd/pid`
+@localstatedir@/log/5gsa/udm.log               644  14    *     $D0   GZ    @localstatedir@/run/5gsa-udmd/pid`
+@localstatedir@/log/5gsa/udr.log               644  14    *     $D0   GZ    @localstatedir@/run/5gsa-udrd/pid`
+@localstatedir@/log/5gsa/upf.log               644  14    *     $D0   GZ    @localstatedir@/run/5gsa-upfd/pid`
+@localstatedir@/log/5gsa/sgwc.log               644  14    *     $D0   GZ    @localstatedir@/run/5gsa-sgwcd/pid`
+@localstatedir@/log/5gsa/sgwu.log               644  14    *     $D0   GZ    @localstatedir@/run/5gsa-sgwud/pid`
+@localstatedir@/log/5gsa/smf.log               644  14    *     $D0   GZ    @localstatedir@/run/5gsa-smfd/pid`
+@localstatedir@/log/5gsa/mme.log               644  14    *     $D0   GZ    @localstatedir@/run/5gsa-mmed/pid`
+@localstatedir@/log/5gsa/amf.log               644  14    *     $D0   GZ    @localstatedir@/run/5gsa-amfd/pid`

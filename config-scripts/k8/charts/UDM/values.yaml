@@ -1,0 +1,142 @@
+# Default values for CDF.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+global:
+  # Specify the multiplication factor for size in 100GB. 
+  # Default & minimum is 100GB hence the factor value is 1
+  storagesize:
+    size: <size-factor>
+
+  Release:
+    Namespace: <plmn-id> 
+
+  NEname: udm
+
+  image:
+    repository: "<master-ip>:5000"
+    tag: <IMAGE_VER>
+    pullPolicy: Always
+    name: "udm_image"  
+
+
+  pvc:
+    storageClassName: csi-cephfs-sc
+    volumeReclaimPolicy: Retain
+    volumeMode: Filesystem
+    
+  pod:
+    restartPolicy: Always
+    strategy: Recreate
+    
+  imagePullSecrets: []
+  nameOverride: ""
+  fullnameOverride: ""
+
+  tolerations:
+    notreadySeconds: 10 
+    unreachableSeconds: 10
+
+  serviceAccount:
+    # Specifies whether a service account should be created
+    create: true
+    # Annotations to add to the service account
+    annotations: {}
+    # The name of the service account to use.
+    # If not set and create is true, a name is generated using the fullname template
+    name: ""
+
+  podAnnotations: {}
+
+
+  podSecurityContext: {}
+    # fsGroup: 2000
+
+  securityContext: {}
+    # capabilities:
+    #   drop:
+    #   - ALL
+    # readOnlyRootFilesystem: true
+    # runAsNonRoot: true
+    # runAsUser: 1000
+
+  service:
+    type: LoadBalancer
+    port: 80
+    master: <master-ip>
+    nodeip: <node-ip>
+    port1: 80
+    targetport1: 7782
+    port2: 7782
+    targetport2: 7782
+    port3: 9091
+    targetport3: 9091
+
+
+  container:
+    port1: 80
+    port2: 7782
+    port3: 9091
+
+
+  ingress:
+    enabled: false
+    className: ""
+    annotations: {}
+      # kubernetes.io/ingress.class: nginx
+      # kubernetes.io/tls-acme: "true"
+    hosts:
+      - host: chart-example.local
+        paths:
+          - path: /
+            pathType: ImplementationSpecific
+    tls: []
+    #  - secretName: chart-example-tls
+    #    hosts:
+    #      - chart-example.local
+
+
+
+  replica: 1
+
+  configMountPath: /5gsa/install/etc/5gsa
+   
+
+  nodeselector: {}
+
+    #affinity:
+  #  Node Affinity requiredDuringSchedulingIgnoredDuringExecution
+  #requirednodeAffinity:
+    #- nodename1 
+    #- nodename2 
+    
+  #  Node Affinity preferredDuringSchedulingIgnoredDuringExecution
+  #weight: 1
+  #preferrednodeaffinity:
+    #- nodename1 
+    #- nodename2 
+  
+  #  Pod Antiaffinity requiredDuringSchedulingIgnoredDuringExecution
+  #podAntiAffinity: cdf1
+
+
+  resources: 
+    limits:
+      cpu: 8000m
+      #memory: 128Gi
+    requests:
+      cpu: 300m
+      #memory: 128Gi
+
+  securityContext:
+    #capability1: {}
+    privileged: false
+
+  logpvc:
+    sizepercent: 100
+    storageClass: udmlog
+    accessMode: ReadWriteOnce
+    mountPath: /var/log/5gsa
+
+udm:
+  weight: 0

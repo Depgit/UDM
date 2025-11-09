@@ -1,0 +1,8 @@
+{
+    "regionfolder.regions": [
+        {
+            "begin": "CASE .*:",
+            "end": "break;"
+        }
+    ]
+}

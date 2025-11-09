@@ -1,0 +1,20 @@
+
+
+test5gc_vonr_sources = files('''
+    abts-main.c
+    qos-flow-test.c
+    session-test.c
+    simple-test.c
+    af-test.c
+    video-test.c
+'''.split())
+
+test5gc_vonr_exe = executable('vonr',
+    sources : test5gc_vonr_sources,
+    c_args : testunit_core_cc_flags,
+    dependencies : libtest5gc_dep)
+
+test('vonr',
+    test5gc_vonr_exe,
+    is_parallel : false,
+    suite: '5gc')

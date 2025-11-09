@@ -1,0 +1,140 @@
+#############################################################
+#CONFIGURATION INFORMATION FOR VONR IN 192.168.145.20 SETUP:#
+#############################################################
+BRIEF: 
+Two DNNs are configured i.e., INTERNET, IMS. (In smf.yaml, webui for IMSIs)
+PCFIP and PORT changed so that P-CSCF/BSF can communicate. 
+NRFIP and PORT changed so that BSF can communicate. 
+Two IMSIs 34 and 35 are configured with INTERNET and IMS as DNN.
+
+DETAIL:
+########
+##
+N2 IP: 192.20.20.10 (AMF), 192.20.20.111 (gNB)
+N3 IP: 192.20.3.2 (UPF), 192.20.3.3 (gNB)
+N6 IP: 192.168.145.20
+##
+#OLD IPS:
+AMF: 127.0.0.5
+SMF: 127.0.0.5
+
+
+## PCFIP:PORT
+###############
+   192.168.145.20:7785
+
+## NRFIP:PORT
+###############
+   192.168.145.20:7777
+
+##In smf.yaml
+################
+
+#CHANGE1:
+    subnet:
+      - addr: 10.45.0.1/16
+        dnn : INTERNET
+      - addr: 10.46.0.1/16
+        dnn:  IMS
+
+#CHANGE2:
+upf:
+    pfcp:
+      - addr: 192.20.3.2
+        dnn : [INTERNET, IMS]
+
+##In scp.yaml
+################
+#CHANGE1:
+nrf:
+    sbi:
+      - addr:
+          - 192.168.145.20
+        port: 7777
+
+
+#WEBUI
+#########
+ssh cdot@192.168.145.20 -X
+firefox&
+localhost:3000
+OR
+http:192.168.145.244
+root, root123
+Virtual Console 
+cdot, Cdot@1984
+
+
+we have added below IMSIs configuration.
+IMSI1: 001019876500034
+IMSI2: 001019876500035
+
+##Once the gNB is connected to this Core then we need to execute the below commands:
+ifconfig eno12399np0 192.20.3.2 up
+ifconfig eno8403 192.20.20.10 up 
+ifconfig eno12409np1 192.100.100.2 up
+
+#for routing:
+#Setting up TUN device (not persistent after rebooting)
+#Create the TUN device with the interface name ogstun.
+
+#For INTERNET
+ sudo ip tuntap add name ogstun mode tun
+ sudo ip addr add 10.45.0.1/16 dev ogstun
+ sudo ip link set ogstun up
+#sudo ip addr add 2001:db8:cafe::1/48 dev ogstun
+
+#For IMS
+#<<<<Old:Start>>
+ sudo ip tuntap add name ogstun2 mode tun
+ sudo ip addr add 10.46.0.1/16 dev ogstun2
+ sudo ip link set ogstun2 up
+
+sudo ip addr add 192.168.145.21/30 dev ogstun2
+ip r add 192.168.145.22/32 dev ogstun2
+ip r del 192.168.145.22/32 dev ogstun2
+ip r add 192.168.240.22/32 dev ogstun2
+ip r add 192.168.240.23/32 dev ogstun2
+ip r del 192.168.240.22/32 dev ogstun2
+ip r del 192.168.240.23/32 dev ogstun2
+#<<<<Old:End>>
+
+
+#<<<<Final config for ogstun2: Start>>>>
+sudo ip tuntap add name ogstun2 mode tun
+sudo ip addr add 192.168.145.21/30 dev ogstun2
+#ip r add 192.168.240.22/32 dev ogstun2
+#ip r add 192.168.240.23/32 dev ogstun2
+ip r add 192.168.240.0/24 dev ogstun2
+#<<<<Final config for ogstun2: End>>>>
+
+
+##192.168.240.1/32 (new IP allocated for UE)
+## ip link delete tun0
+
+sudo sysctl -w net.ipv4.ip_forward=1
+sudo iptables -t nat -A POSTROUTING -s 10.45.0.0/16 ! -o ogstun -j MASQUERADE
+
+#For IMS
+sudo iptables -t nat -A POSTROUTING -s 10.46.0.0/16 ! -o ogstun2 -j MASQUERADE
+sudo iptables -t nat -A POSTROUTING -s 172.25.1.100 ! -o ogstun2 -j MASQUERADE
+
+#UEIP for 34: 172.25.1.100  (old, no need)
+
+iptables -t nat -L
+
+#This is to delete 6th entry
+#iptables -t nat -D POSTROUTING 6
+#
+
+[24-07-2023]
+In kubernetes setup:
+192.168.138.100  This has to be added for one interface of Master VM.
+
+#ServerIP: 192.168.138.102
+MasterIP:  192.168.138.44
+root, cloud@4g#
+WorkerIP:  192.168.138.45
+
+
+

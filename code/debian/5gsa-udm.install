@@ -1,0 +1,7 @@
+usr/bin/5gsa-udmd
+configs/5gsa/udm.yaml etc/5gsa
+configs/5gsa/tls/udm.key etc/5gsa/tls
+configs/5gsa/tls/udm.crt etc/5gsa/tls
+configs/5gsa/hnet/curve25519-*.key /etc/5gsa/hnet
+configs/5gsa/hnet/secp256r1-*.key /etc/5gsa/hnet
+configs/systemd/5gsa-udmd.service lib/systemd/system

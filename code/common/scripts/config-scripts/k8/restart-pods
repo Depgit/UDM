@@ -1,0 +1,74 @@
+
+
+echo "*************************"
+echo "* Script to delete pods *"
+echo "*************************"
+
+nrfpod=`kubectl get pods|grep nrf|gawk '{print $1}'`
+echo "nrfpod" $nrfpod
+kubectl delete pod $nrfpod
+echo ""
+sleep 1
+
+scppod=`kubectl get pods|grep scp|gawk '{print $1}'`
+echo "scppod" $scppod
+kubectl delete pod $scppod
+echo ""
+sleep 1
+
+bsfpod=`kubectl get pods|grep bsf|gawk '{print $1}'`
+echo "bsfpod" $bsfpod
+kubectl delete pod $bsfpod
+echo ""
+sleep 1
+
+udmpod=`kubectl get pods|grep udm|gawk '{print $1}'`
+echo "udmpod" $udmpod
+kubectl delete pod $udmpod
+echo ""
+sleep 1
+
+udrpod=`kubectl get pods|grep udr|gawk '{print $1}'`
+echo "udrpod" $udrpod
+kubectl delete pod $udrpod
+echo ""
+sleep 1
+
+ausfpod=`kubectl get pods|grep ausf|gawk '{print $1}'`
+echo "ausfpod" $ausfpod
+kubectl delete pod $ausfpod
+echo ""
+sleep 1
+
+amfpod=`kubectl get pods|grep amf|gawk '{print $1}'`
+echo "amfpod" $amfpod
+kubectl delete pod $amfpod
+echo ""
+sleep 1
+
+smfpod=`kubectl get pods|grep smf|gawk '{print $1}'`
+echo "smfpod" $smfpod
+kubectl delete pod $smfpod
+echo ""
+sleep 1
+
+pcfpod=`kubectl get pods|grep pcf|gawk '{print $1}'`
+echo "pcfpod" $pcfpod
+kubectl delete pod $pcfpod
+echo ""
+sleep 1
+
+nssfpod=`kubectl get pods|grep nssf|gawk '{print $1}'`
+echo "nssfpod" $nssfpod
+kubectl delete pod $nssfpod
+echo ""
+sleep 1
+
+upfpod=`kubectl get pods|grep upf|gawk '{print $1}'`
+echo "upfpod" $upfpod
+kubectl delete pod $upfpod
+
+#mongopod=`kubectl get pods|grep mongo|gawk '{print $1}'`
+#echo "mongopod" $mongopod
+#kubectl delete pod $mongoopod
+

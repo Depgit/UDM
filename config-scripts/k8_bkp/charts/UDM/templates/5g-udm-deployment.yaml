@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    udm.service: udm
+  name: udm
+spec:
+  replicas: {{ .Values.global.replica }}
+  selector:
+    matchLabels:
+      udm.service: udm
+  strategy: 
+    type: {{ .Values.global.pod.strategy }}
+  template:
+    metadata:
+      labels:
+        udm.service: udm 
+        cdot.ne: {{ .Values.global.NEname }} 
+    spec:
+      containers:
+      - image: "{{ .Values.global.image.repository }}/{{ .Values.global.image.name }}:{{ .Values.global.image.tag }}" 
+        imagePullPolicy: "{{ .Values.global.image.pullPolicy }}"
+        name: udm-container
+        ports:
+        # - containerPort: {{ .Values.global.container.port1 }} 
+        - containerPort: {{ .Values.global.container.port2 }} 
+        env:
+          - name: COMPONENT_NAME
+            value: udm-1
+        resources:
+              limits:
+                cpu: "{{ .Values.global.resources.limits.cpu }}"
+              requests:
+                cpu: "{{ .Values.global.resources.requests.cpu }}"
+        securityContext:
+          privileged: {{ .Values.global.securityContext.priviledged }}
+        volumeMounts:
+        - mountPath: {{ .Values.global.configMountPath }} 
+          name: udm-config
+        - mountPath: {{ .Values.global.logpvc.mountPath }} 
+          name: {{ .Values.global.logpvc.storageClass }} 
+      restartPolicy: {{ .Values.global.pod.restartPolicy }} 
+      serviceAccountName: ""
+      volumes:       
+      - name: udm-config         
+        configMap:           
+          name: udm-config       
+      - name: {{ .Values.global.logpvc.storageClass }} 
+        persistentVolumeClaim:           
+          claimName: {{ .Values.global.logpvc.storageClass }}-claim
+status: {}          

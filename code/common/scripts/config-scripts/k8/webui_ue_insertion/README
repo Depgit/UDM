@@ -1,0 +1,12 @@
+# Add multiple ue by script.
+
+step 1 Open webui
+step 2 By right click on webui page open inspect and then select network.
+
+step 3 Add one subscriber in webui 
+
+step 4 check subscriber entry in inspect then right click on subscriber and copy by curl.
+step 5 copy the curl command in cmdcurl.sh
+step 6 Modify script insertue.sh by providing starting imsi value and also enter number of user you want to insert.
+step 7 run insertue.sh 
+

@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: udm-config
+data:
+  udm.yaml: |
+    logger:
+      file:
+        path: /var/log/5gsa/udm.log
+      #level: trace
+    global:
+      max:
+        ue: 131072
+    sbi:
+      server:
+        no_tls: true
+      client:
+        no_tls: true
+
+    parameter:
+
+    udm:
+      # hnet:
+      #   - id: 1
+      #     scheme: 1
+      #     key: /5gsa/install/etc/5gsa/hnet/curve25519-1.key
+      #   - id: 2
+      #     scheme: 2
+      #     key: /5gsa/install/etc/5gsa/hnet/secp256r1-2.key
+
+      sbi:
+        server:
+          - address: 0.0.0.0
+            port: 7782
+            advertise: udmsvclocal
+        client:
+          nrf:
+            - uri: http://nrfsvclocal:7779
+      metrics:
+        - address: 0.0.0.0
+          port: 9091
+
+      info:
+        gpsi:
+          - {{ .Values.global.info.gpsi }}
+        pattern_msisdn:
+          - {{ .Values.global.info.pattern_msisdn }}
+        pattern_extid:
+          - {{ .Values.global.info.pattern_extid }}
+        supi:
+          - {{ .Values.global.info.supi }}
+        group_id:
+          - {{ .Values.global.info.group_id }}
+        externalGroupIdentifiers:
+          - {{ .Values.global.info.externalGroupIdentifiers }}
+        pattern_external_group_id:
+          - {{ .Values.global.info.pattern_external_group_id }}
+        pattern_imsi:
+          - {{ .Values.global.info.pattern_imsi }}
+        routing_indicator:
+          - {{ .Values.global.info.routing_indicator }}
+        hNwPubKeyIds:
+          - {{ .Values.global.info.hNwPubKeyIds }}
+
+
+

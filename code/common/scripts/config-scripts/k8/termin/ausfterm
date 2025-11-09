@@ -1,0 +1,3 @@
+  ausfpod=`kubectl get pods|grep ausf|gawk '{print $1}'`
+  echo $ausfpod
+  kubectl exec -it $ausfpod bash

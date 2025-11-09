@@ -1,0 +1,18 @@
+[Unit]
+Description=5gsa NSSF Daemon
+After=network-online.target
+
+[Service]
+Type=simple
+
+User=5gsa
+Group=5gsa
+
+Restart=always
+ExecStart=@bindir@/5gsa-nssfd -c @sysconfdir@/5gsa/nssf.yaml
+RestartSec=2
+RestartPreventExitStatus=1
+ExecReload=/bin/kill -HUP $MAINPID
+
+[Install]
+WantedBy=multi-user.target

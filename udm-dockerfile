@@ -1,0 +1,76 @@
+#FROM 192.168.158.217:5000/5gsarun-image:ubuntu20.04
+
+FROM ubuntu:jammy
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV LD_LIBRARY_PATH=/5gsa/install/lib/x86_64-linux-gnu
+RUN apt-get update && \
+    apt-get install -yq tzdata && \
+    ln -fs /usr/share/zoneinfo/Asia/Kolkata /etc/localtime && \
+    dpkg-reconfigure -f noninteractive tzdata
+ENV TZ="Asia/Kolkata"
+RUN apt-get update && apt-get install -y cron bash
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        curl \
+        ca-certificates \
+        libssl-dev \
+        libyaml-dev \
+        libmicrohttpd-dev \
+        libmongoc-dev \
+        libsctp-dev \
+        libcurl4-gnutls-dev \
+	libnghttp2-dev \
+        libtins-dev \
+        libidn11-dev \
+        libtalloc-dev \
+        netbase \
+        ifupdown \
+        net-tools \
+        iputils-ping \
+        python3-setuptools \
+        python3-wheel \
+        python3-pip \
+        vim \
+        iptables \
+        lftp \
+        tcpdump \
+        sshpass \
+        ssh && \ 
+        apt-get autoremove -y && apt-get autoclean
+
+RUN pip3 install click
+
+#RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - && apt-get install -y nodejs && \
+#    apt-get remove -y curl && apt-get autoremove -y && apt-get autoclean
+
+RUN update-ca-certificates
+ENV TZ=Asia/Kolkata
+RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+# RUN echo "Asia/Kolkata" > /etc/timezone
+RUN apt-get update && apt-get install -y logrotate
+# Create a directory for logrotate configuration
+RUN apt-get update && apt-get install -y cron
+
+RUN mkdir -p /var/spool/cron/crontabs
+
+#RUN echo "0 */12 * * * /5gsa/install/bin/LicWd.sh 1" > /var/spool/cron/crontabs/root
+
+#RUN chmod 0600 /var/spool/cron/crontabs/root
+
+
+#RUN mkdir 5gsa                        
+COPY  code/install/ /5gsa/install/
+#COPY  install/etc/5gsa/udm.yaml /5gsa/install/etc/5gsa/
+#COPY  install/lib /5gsa/install/lib
+#COPY  install/var/ /5gsa/install/var/
+
+# Set the working directory to 5gsa
+WORKDIR /5gsa
+
+COPY code/5gsa-logrotate /etc/logrotate.d/
+COPY code/crontab_cmd /opt/
+COPY code/udm_init.sh /opt/
+RUN  chmod +x /opt/udm_init.sh
+#CMD service cron restart && tail -f /dev/null
+ENTRYPOINT ["/opt/udm_init.sh"]

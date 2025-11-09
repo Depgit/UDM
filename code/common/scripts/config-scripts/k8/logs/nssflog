@@ -1,0 +1,2 @@
+  nssfpod=`kubectl get pods|grep nssf|gawk '{print $1}'`
+  kubectl logs $nssfpod

@@ -1,0 +1,20 @@
+
+
+testinc = include_directories('.')
+
+subdir('core')
+subdir('crypt')
+subdir('sctp')
+subdir('unit')
+subdir('af')
+subdir('common')
+subdir('app')
+subdir('registration')
+subdir('vonr')
+subdir('slice')
+subdir('attach')
+subdir('volte')
+subdir('csfb')
+subdir('310014')
+subdir('handover')
+subdir('non3gpp')

@@ -1,0 +1,3 @@
+[submodule "code/common"]
+	path = code/common
+	url = http://cdotgitlab.cdot.in/5gsa/common.git

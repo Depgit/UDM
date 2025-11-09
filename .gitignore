@@ -1,0 +1,8 @@
+code/lib
+code/misc
+code/subprojects/
+code/tests
+code/vagrant
+code/install
+code/build
+code/.cache

@@ -1,0 +1,37 @@
+
+echo "*********************************"
+echo "* Script to creare deployments  *"
+echo "*********************************"
+###
+### SCP: 7778. NRF: 7779. AMF: 7777. SMF: 7780. AUSF: 7781. UDM: 7782. UDR: 7783.
+### NSSF: 7784. PCF: 7785. BSF: 7786.
+
+kubectl apply -f /root/5GSA-K8/NRF/k8/5g-nrf-deployment.yaml
+kubectl apply -f /root/5GSA-K8/SCP/k8/5g-scp-deployment.yaml
+kubectl apply -f /root/5GSA-K8/BSF/k8/5g-bsf-deployment.yaml
+
+sleep 3
+
+
+kubectl apply -f /root/5GSA-K8/UDM/k8/5g-udm-deployment.yaml
+kubectl apply -f /root/5GSA-K8/UDR/k8/5g-udr-deployment.yaml
+kubectl apply -f /root/5GSA-K8/AUSF/k8/5g-ausf-deployment.yaml
+
+kubectl apply -f /root/5GSA-K8/AMF2/k8/5g-amf-deployment.yaml
+
+#kubectl apply -f /root/AMF2/k8/5g-amf-deployment.yaml
+
+##kubectl apply -f /root/5GSA-K8/SMF/k8/5g-smf-deployment.yaml
+kubectl apply -f /root/5GSA-K8/MONGO/k8/5g-mongo-deployment.yaml
+kubectl apply -f /root/5GSA-K8/WEBUI/5g-webui-deployment.yaml
+
+
+kubectl apply -f /root/5GSA-K8/SMF/k8/5g-smf-deployment.yaml
+kubectl apply -f /root/5GSA-K8/PCF/k8/5g-pcf-deployment.yaml
+kubectl apply -f /root/5GSA-K8/NSSF/k8/5g-nssf-deployment.yaml
+kubectl apply -f /root/5GSA-K8/UPF/k8/5g-upf-deployment.yaml
+
+#kubectl apply -f /root/5GSA-K8/MONGO/k8/5g-mongo-deployment.yaml
+#kubectl apply -f /root/5GSA-K8/WEBUI/k8/5g-webui-deployment.yaml
+
+

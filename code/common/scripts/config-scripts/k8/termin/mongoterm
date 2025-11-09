@@ -1,0 +1,3 @@
+  mongopod=`kubectl get pods|grep mongo|gawk '{print $1}'`
+  echo $mongopod
+  kubectl exec -it $mongopod bash

@@ -1,0 +1,14 @@
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: {{ .Values.global.logpvc.storageClass }}-claim
+
+spec:
+  accessModes:
+    - {{ .Values.global.logpvc.accessMode }}
+  storageClassName: {{ .Values.global.pvc.storageClassName }} 
+  volumeMode: {{ .Values.global.pvc.volumeMode }} 
+  resources:
+    requests:
+      storage: {{ .Values.global.storagesize.size | mul .Values.global.logpvc.sizepercent }}Gi
+

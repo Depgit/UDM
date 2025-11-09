@@ -1,0 +1,3 @@
+  scppod=`kubectl get pods|grep scp|gawk '{print $1}'`
+  echo $scppod
+  kubectl exec -it $scppod bash

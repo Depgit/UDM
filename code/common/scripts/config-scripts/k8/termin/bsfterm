@@ -1,0 +1,3 @@
+  bsfpod=`kubectl get pods|grep bsf|gawk '{print $1}'`
+  echo $bsfpod
+  kubectl exec -it $bsfpod bash

@@ -1,0 +1,14 @@
+@localstatedir@/log/5gsa/*.log {
+    daily
+    sharedscripts
+    missingok
+    compress
+    rotate 14
+    create 640 5gsa 5gsa
+
+    postrotate
+        for i in nrfd scpd pcrfd hssd ausfd udmd udrd upfd sgwcd sgwud smfd mmed amfd; do
+            systemctl reload 5gsa-$i
+        done
+    endscript
+}

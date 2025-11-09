@@ -1,0 +1,4 @@
+kubectl apply -f 5g-mongo-pvc.yaml
+kubectl apply -f 5g-mongo-service.yaml
+kubectl apply -f 5g-mongo-deployment-new.yaml
+

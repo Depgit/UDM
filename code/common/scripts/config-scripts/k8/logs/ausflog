@@ -1,0 +1,2 @@
+  ausfpod=`kubectl get pods|grep ausf|gawk '{print $1}'`
+  kubectl logs $ausfpod

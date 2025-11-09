@@ -1,0 +1,4 @@
+echo "* Script to delete  configmap *"
+echo "**********************************"
+
+kubectl delete configmap amf1-config ausf-config bsf-config nrf-config nssf-config pcf-config smf-config udm-config udr-config upf-config

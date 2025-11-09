@@ -1,0 +1,6 @@
+usr/lib/*/libogs*.so*
+usr/lib/*/libfd*.so*
+usr/lib/*/freeDiameter/*.fdx
+usr/lib/*/lib*prom*.so*
+configs/5gsa/tls/ca.crt /etc/5gsa/tls
+configs/logrotate/5gsa /etc/logrotate.d

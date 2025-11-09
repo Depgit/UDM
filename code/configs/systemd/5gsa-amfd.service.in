@@ -1,0 +1,18 @@
+[Unit]
+Description=5gsa AMF Daemon
+After=network-online.target
+
+[Service]
+Type=simple
+
+User=5gsa
+Group=5gsa
+
+Restart=always
+ExecStart=@bindir@/5gsa-amfd -c @sysconfdir@/5gsa/amf.yaml
+RestartSec=2
+RestartPreventExitStatus=1
+ExecReload=/bin/kill -HUP $MAINPID
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,3 @@
+  udrpod=`kubectl get pods|grep udr|gawk '{print $1}'`
+  echo $udrpod
+  kubectl exec -it $udrpod bash

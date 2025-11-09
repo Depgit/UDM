@@ -1,0 +1,2 @@
+  amfpod=`kubectl get pods|grep amf1|gawk '{print $1}'`
+  kubectl logs $amfpod

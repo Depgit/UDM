@@ -1,0 +1,10 @@
+
+
+subdir('common')
+subdir('gx')
+subdir('gy')
+subdir('rx')
+subdir('s6a')
+subdir('cx')
+subdir('swx')
+subdir('s6b')

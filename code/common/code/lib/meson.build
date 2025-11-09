@@ -1,0 +1,21 @@
+
+
+libinc = include_directories('.')
+
+subdir('core')
+subdir('proto')
+subdir('dbi')
+subdir('crypt')
+subdir('ipfw')
+subdir('tun')
+subdir('app')
+subdir('metrics')
+subdir('sctp')
+subdir('diameter')
+subdir('asn1c')
+subdir('ngap')
+subdir('s1ap')
+subdir('nas')
+subdir('gtp')
+subdir('pfcp')
+subdir('sbi')

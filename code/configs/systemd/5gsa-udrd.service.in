@@ -1,0 +1,18 @@
+[Unit]
+Description=5gsa UDR Daemon
+Wants=mongodb.service mongod.service
+
+[Service]
+Type=simple
+
+User=5gsa
+Group=5gsa
+
+Restart=always
+ExecStart=@bindir@/5gsa-udrd -c @sysconfdir@/5gsa/udr.yaml
+RestartSec=2
+RestartPreventExitStatus=1
+ExecReload=/bin/kill -HUP $MAINPID
+
+[Install]
+WantedBy=multi-user.target

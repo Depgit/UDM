@@ -1,0 +1,2 @@
+  upfpod=`kubectl get pods|grep upf|gawk '{print $1}'`
+  kubectl logs $upfpod

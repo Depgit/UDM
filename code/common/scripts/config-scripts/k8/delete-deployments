@@ -1,0 +1,7 @@
+
+echo "**********************************"
+echo "* Script to delete  deployments  *"
+echo "**********************************"
+
+kubectl delete deployment nrf scp bsf amf1 smf pcf ausf udm udr upf nssf
+

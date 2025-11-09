@@ -1,0 +1,126 @@
+
+echo "*********************************"
+echo "* Script to creare deployments  *"
+echo "*********************************"
+###
+### SCP: 7778. NRF: 7779. AMF: 7777. SMF: 7780. AUSF: 7781. UDM: 7782. UDR: 7783.
+### NSSF: 7784. PCF: 7785. BSF: 7786.
+
+master_ip=192.168.138.50
+tag=1.0.0
+
+echo "* Push NRF image to Registry  *"
+docker load < /root/5GSA-K8/NRF/nrf_image.tar
+sleep 10
+docker $tag nrf_image:$tag $master_ip:5000/nrf_image:$tag
+sleep 2
+docker push $master_ip:5000/nrf_image:$tag
+sleep 10
+
+echo "* Push AMF image to Registry  *"
+docker load < /root/5GSA-K8/AMF2/amfv2.tar
+sleep 10
+docker $tag amfv2:latest $master_ip:5000/amfv2:latest
+sleep 2
+docker push $master_ip:5000/amfv2:latest
+sleep 10
+
+
+echo "* Push UDM image to Registry  *"
+
+docker load < /root/5GSA-K8/UDM/udm_image.tar
+sleep 10
+docker $tag udm_image:$tag $master_ip:5000/udm_image:$tag
+sleep 2
+
+docker push $master_ip:5000/udm_image:$tag
+sleep 10
+
+echo "* Push UDR image to Registry  *"
+
+docker load < /root/5GSA-K8/UDR/udr_image.tar
+sleep 10
+docker $tag udr_image:$tag $master_ip:5000/udr_image:$tag
+sleep 2
+
+docker push $master_ip:5000/udr_image:$tag
+sleep 10
+
+echo "* Push UPF image to Registry  *"
+
+docker load < /root/5GSA-K8/UPF/upf_image.tar
+sleep 10
+docker $tag upf_image:$tag $master_ip:5000/upf_image:$tag
+sleep 2
+
+docker push $master_ip:5000/upf_image:$tag
+sleep 10
+
+echo "* Push PCF image to Registry  *"
+
+docker load < /root/5GSA-K8/PCF/pcf_image.tar
+sleep 10
+docker $tag pcf_image:$tag $master_ip:5000/pcf_image:$tag
+sleep 2
+
+docker push $master_ip:5000/pcf_image:$tag
+sleep 10
+
+echo "* Push NSSF image to Registry  *"
+
+docker load < /root/5GSA-K8/NSSF/nssf_image.tar
+sleep 10
+docker $tag nssf_image:$tag $master_ip:5000/nssf_image:$tag
+sleep 2
+docker push $master_ip:5000/nssf_image:$tag
+sleep 10
+
+echo "* Push BSF image to Registry  *"
+
+docker load < /root/5GSA-K8/BSF/bsf_image.tar
+sleep 10
+docker $tag bsf_image:$tag $master_ip:5000/bsf_image:$tag
+sleep 2
+
+docker push $master_ip:5000/bsf_image:$tag
+sleep 10
+
+echo "* Push SCP image to Registry  *"
+docker load < /root/5GSA-K8/SCP/scp_image.tar
+sleep 10
+docker $tag scp_image:$tag $master_ip:5000/scp_image:$tag
+sleep 2
+docker push $master_ip:5000/scp_image:$tag
+sleep 10
+
+echo "* Push AUSF image to Registry  *"
+docker load < /root/5GSA-K8/AUSF/ausf_image.tar
+sleep 10
+docker $tag ausf_image:$tag $master_ip:5000/ausf_image:$tag
+sleep 2
+docker push $master_ip:5000/ausf_image:$tag
+sleep 10
+
+echo "* Push SMF image to Registry  *"
+docker load < /root/5GSA-K8/SMF/smf_image.tar
+sleep 10
+docker $tag smf_image:$tag $master_ip:5000/smf_image:$tag
+sleep 2
+docker push $master_ip:5000/smf_image:$tag
+sleep 10
+
+echo "* Push MONGO image to Registry  *"
+docker load < /root/5GSA-K8/MONGO/mongo.tar
+sleep 10
+docker $tag 5gsamongo:latest $master_ip:5000/5gsamongo:latest
+sleep 2
+docker push $master_ip:5000/5gsamongo:latest
+sleep 10
+
+echo "* Push WEBUI image to Registry  *"
+docker load < /root/5GSA-K8/WEBUI/webui_image.tar
+sleep 10
+docker $tag webui_image:$tag $master_ip:5000/webui_image:$tag
+sleep 2
+docker push $master_ip:5000/webui_image:$tag
+

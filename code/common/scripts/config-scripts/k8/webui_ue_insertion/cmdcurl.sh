@@ -1,0 +1,13 @@
+curl 'http://192.168.138.50:3000/api/db/Subscriber' \
+  -H 'Accept: application/json, text/plain, */*' \
+  -H 'Accept-Language: en-GB,en-US;q=0.9,en;q=0.8' \
+  -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7Il9pZCI6IjY0ZDA4ODc3MTcxMzRkZmUxM2E3ODRmMiIsInVzZXJuYW1lIjoiYWRtaW4iLCJyb2xlcyI6WyJhZG1pbiJdfSwiaWF0IjoxNjk2OTE4NjYwfQ.Jsj-tFNgGlwU-_2AnPLVqqm9U0Ve7IPfkz91rIAgDXk' \
+  -H 'Connection: keep-alive' \
+  -H 'Content-Type: application/json' \
+  -H 'Cookie: connect.sid=s%3AAtyvhhF5km-dZ4jAnfO-65sFIxHwGEyv.p98M3ZbKFew6MTnK4G0VV7AAOdGzp39Xek7y05U5lKA' \
+  -H 'Origin: http://192.168.138.50:3000' \
+  -H 'Referer: http://192.168.138.50:3000/' \
+  -H 'User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36' \
+  -H 'X-CSRF-TOKEN: oDsDofhTzGt3VCOwc11ghOgLOO5HAChipcX4w=' \
+  --data-raw '{"imsi":"404300000026004","security":{"k":"465B5CE8 B199B49F AA5F0A2E E238A6BC","amf":"8000","op_type":0,"op_value":"E8ED289D EBA952E4 283B54E8 8E6183CA","op":null,"opc":"E8ED289D EBA952E4 283B54E8 8E6183CA"},"ambr":{"downlink":{"value":1,"unit":3},"uplink":{"value":1,"unit":3}},"slice":[{"sst":1,"default_indicator":true,"session":[{"name":"internet","type":3,"ambr":{"downlink":{"value":1,"unit":3},"uplink":{"value":1,"unit":3}},"qos":{"index":9,"arp":{"priority_level":8,"pre_emption_capability":1,"pre_emption_vulnerability":1}}}]}]}' \
+  --compressed

@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo
+  labels:
+    mongo.service:  mongo
+spec:
+  selector:
+    matchLabels:
+      mongo.service:  mongo
+  template:
+    metadata:
+      labels:
+        mongo.service:  mongo
+    spec:
+      containers:
+        - image: 192.168.138.37:5000/5gsamongo:latest
+          env:
+          - name: COMPONENT_NAME
+            value: mongo
+          imagePullPolicy: Always
+          name: mongo
+          resources: {}
+          volumeMounts:
+          - mountPath: /var/lib/mongodb
+            name: mongodb-claim
+      restartPolicy: Always
+      volumes:
+      - name: mongodb-claim
+        persistentVolumeClaim:
+          claimName: mongodb-claim
+status: {}

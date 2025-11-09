@@ -1,0 +1,2 @@
+  pcfpod=`kubectl get pods|grep amf|gawk '{print $1}'`
+  kubectl logs $pcfpod

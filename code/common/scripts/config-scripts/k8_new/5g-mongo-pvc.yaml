@@ -1,0 +1,11 @@
+kind: PersistentVolumeClaim 
+apiVersion: v1 
+metadata:   
+  name: mongodb-claim 
+spec:   
+  accessModes: 
+    - ReadWriteOnce   
+  storageClassName: csi-rbd-sc   
+  resources:     
+    requests:       
+      storage: 1Gi

@@ -1,0 +1,18 @@
+[Unit]
+Description=5gsa NRF Daemon
+Wants=mongodb.service mongod.service
+
+[Service]
+Type=simple
+
+User=5gsa
+Group=5gsa
+
+Restart=always
+ExecStart=@bindir@/5gsa-nrfd -c @sysconfdir@/5gsa/nrf.yaml
+RestartSec=2
+RestartPreventExitStatus=1
+ExecReload=/bin/kill -HUP $MAINPID
+
+[Install]
+WantedBy=multi-user.target

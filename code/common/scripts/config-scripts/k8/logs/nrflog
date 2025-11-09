@@ -1,0 +1,2 @@
+  nrfpod=`kubectl get pods|grep nrf|gawk '{print $1}'`
+  kubectl logs $nrfpod

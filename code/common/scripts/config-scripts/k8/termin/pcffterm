@@ -1,0 +1,4 @@
+  pcfpod=`kubectl get pods|grep pcf|gawk '{print $1}'`
+  echo $pcfpod
+  kubectl exec -it $pcfpod bash
+

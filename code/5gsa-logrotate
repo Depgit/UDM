@@ -1,0 +1,9 @@
+/var/log/5gsa/*.log {
+    rotate 7
+    compress
+    size 200M
+    missingok
+    delaycompress
+    copytruncate
+}
+
